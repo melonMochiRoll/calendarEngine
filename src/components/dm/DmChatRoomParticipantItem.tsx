@@ -32,12 +32,8 @@ const DmChatRoomParticipantItem: FC<DmChatRoomParticipantsItemProps> = ({
     onClose,
   } = useMenu();
 
-  const handleCreateDmChatRoom = async (
-    e: React.MouseEvent<HTMLLIElement, MouseEvent>,
-    targetUserId: string,
-  ) => {
+  const handleCreateDmChatRoom = async (targetUserId: string) => {
     if (isSubmitting.current) return;
-    onClose(e);
 
     isSubmitting.current = true;
 
@@ -97,7 +93,7 @@ const DmChatRoomParticipantItem: FC<DmChatRoomParticipantsItemProps> = ({
           anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
           transformOrigin={{ vertical: 'top', horizontal: 'center' }}
           sx={muiMenuDarkModeSx}>
-            <MenuItem onClick={(e) => handleCreateDmChatRoom(e, participant.UserId)}>
+            <MenuItem onClick={() => handleCreateDmChatRoom(participant.UserId)}>
               <span>DM</span>
             </MenuItem>
             <MenuItem disabled={isSent} onClick={() => handleSendFriendship(participant.UserId)}>
