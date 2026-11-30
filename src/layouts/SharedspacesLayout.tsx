@@ -9,8 +9,9 @@ import SkeletonHeader from 'Src/components/async/skeleton/SkeletonHeader';
 import { ErrorBoundary } from 'react-error-boundary';
 import CommonFallback from 'Src/components/async/fallbackUI/CommonFallback';
 import { useQueryErrorResetBoundary } from '@tanstack/react-query';
-import { useAppDispatch } from 'Src/hooks/reduxHooks';
+import { useAppDispatch, useAppSelector } from 'Src/hooks/reduxHooks';
 import { setTodoTime } from 'Src/features/todoTimeSlice';
+import SharedspaceMemberContainer from 'Src/containers/SharedspaceMemberContainer';
 
 interface SharedspacesLayoutProps {};
 
@@ -18,6 +19,7 @@ const SharedspacesLayout: FC<SharedspacesLayoutProps> = ({}) => {
   const location = useLocation();
   const { reset } = useQueryErrorResetBoundary();
   const dispatch = useAppDispatch();
+  const { todoTime } = useAppSelector(state => state.todoTime);
 
   useEffect(() => {
     return () => {
@@ -40,7 +42,11 @@ const SharedspacesLayout: FC<SharedspacesLayoutProps> = ({}) => {
             <Outlet />
           </ErrorBoundary>
           <Drawer>
-            <TodoContainer />
+            {todoTime ?
+              <TodoContainer todoTime={todoTime} />
+              :
+              <SharedspaceMemberContainer />
+            }
           </Drawer>
         </ContentWrapper>
       </PageWrapper>

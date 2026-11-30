@@ -2,43 +2,35 @@ import React, { FC, Suspense } from 'react';
 import styled from '@emotion/styled';
 import TodoList from 'Components/todo/TodoList';
 import TodoHeader from 'Components/todo/TodoHeader';
-import { useAppSelector } from 'Src/hooks/reduxHooks';
 import LoadingCircular from 'Src/components/async/skeleton/LoadingCircular';
-import TodoInit from 'Src/components/todo/TodoInit';
 import { ErrorBoundary } from 'react-error-boundary';
 import TodoFallback from 'Src/components/async/fallbackUI/TodoFallback';
 import { useLocation } from 'react-router-dom';
 import { useQueryErrorResetBoundary } from '@tanstack/react-query';
 
-interface TodoContainerProps {};
+interface TodoContainerProps {
+  todoTime: string,
+};
 
-const TodoContainer: FC<TodoContainerProps> = ({}) => {
+const TodoContainer: FC<TodoContainerProps> = ({ todoTime }) => {
   const location = useLocation();
   const { reset } = useQueryErrorResetBoundary();
 
-  const { todoTime } = useAppSelector(state => state.todoTime);
   const [ year, month, date ] = todoTime.split('-');
   
   return (
-    <>
-      {
-        todoTime ?
-          <Block>
-            <Title>{`${year}년 ${month}월 ${date}일`}</Title>
-            <ErrorBoundary
-              onReset={reset}
-              resetKeys={[location.pathname]}
-              fallbackRender={(props) => <TodoFallback errorProps={props} />}>
-              <Suspense fallback={<LoadingCircular />}>
-                <TodoHeader />
-                <TodoList />
-              </Suspense>
-            </ErrorBoundary>
-          </Block>
-          :
-          <TodoInit />
-      }
-    </>
+    <Block>
+      <Title>{`${year}년 ${month}월 ${date}일`}</Title>
+      <ErrorBoundary
+        onReset={reset}
+        resetKeys={[location.pathname]}
+        fallbackRender={(props) => <TodoFallback errorProps={props} />}>
+        <Suspense fallback={<LoadingCircular />}>
+          <TodoHeader />
+          <TodoList />
+        </Suspense>
+      </ErrorBoundary>
+    </Block>
   );
 };
 
