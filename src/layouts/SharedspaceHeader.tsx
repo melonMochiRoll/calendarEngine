@@ -1,26 +1,15 @@
 import React, { FC } from 'react';
 import styled from '@emotion/styled';
 import RenderUserProfile from 'Components/auth/RenderUserProfile';
-import { ModalName } from 'Typings/types';
-import { useAppDispatch } from 'Hooks/reduxHooks';
-import { openModal } from 'Features/modalSlice';
-import TextButton from 'Src/components/common/TextButton';
 import RenderSpaceTitle from 'Src/components/layouts/RenderSpaceTitle';
 
 interface SharedspaceHeaderProps {};
 
 const SharedspaceHeader: FC<SharedspaceHeaderProps> = ({}) => {
-  const dispatch = useAppDispatch();
-  
   return (
     <Header>
       <SpaceInfoWrapper>
         <RenderSpaceTitle />
-        <TextButton
-          type='button'
-          onClick={() => dispatch(openModal({ name: ModalName.SHAREDSPACEMEMBERLIST }))}>
-          멤버 목록
-        </TextButton>
       </SpaceInfoWrapper>
       <RenderUserProfile />
     </Header>
