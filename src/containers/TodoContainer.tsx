@@ -7,6 +7,9 @@ import { ErrorBoundary } from 'react-error-boundary';
 import TodoFallback from 'Src/components/async/fallbackUI/TodoFallback';
 import { useLocation } from 'react-router-dom';
 import { useQueryErrorResetBoundary } from '@tanstack/react-query';
+import CloseIcon from '@mui/icons-material/CloseRounded';
+import { useAppDispatch } from 'Src/hooks/reduxHooks';
+import { setTodoTime } from 'Src/features/todoTimeSlice';
 
 interface TodoContainerProps {
   todoTime: string,
@@ -15,11 +18,18 @@ interface TodoContainerProps {
 const TodoContainer: FC<TodoContainerProps> = ({ todoTime }) => {
   const location = useLocation();
   const { reset } = useQueryErrorResetBoundary();
+  const dispatch = useAppDispatch();
 
   const [ year, month, date ] = todoTime.split('-');
   
   return (
     <Block>
+      <Buttons>
+        <CloseIcon
+          onClick={() => dispatch(setTodoTime(''))}
+          fontSize='large'
+          sx={CloseIconInlineStyle} />
+      </Buttons>
       <Title>{`${year}년 ${month}월 ${date}일`}</Title>
       <ErrorBoundary
         onReset={reset}
@@ -44,6 +54,15 @@ const Block = styled.div`
   height: 100%;
   padding: 0 10px;
 `;
+
+const Buttons = styled.div`
+  width: 100%;
+`;
+
+const CloseIconInlineStyle = {
+  color: 'var(--white)',
+  cursor: 'pointer',
+};
 
 const Title = styled.h1`
   font-size: 46px;
