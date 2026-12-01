@@ -25,12 +25,8 @@ const CalendarHeader: FC = () => {
         <span>Search...</span>
       </Searchbar>
       <ControlPanel>
-        <ArrowLeftIcon
-          sx={ArrowIconInlineStyle}
-          onClick={() => dispatch(prevMonth())} />
-        <ArrowRightIcon
-          sx={ArrowIconInlineStyle}
-          onClick={() => dispatch(nextMonth())} />
+        <ArrowLeftIcon onClick={() => dispatch(prevMonth())} />
+        <ArrowRightIcon onClick={() => dispatch(nextMonth())} />
       </ControlPanel>
     </Header>
   );
@@ -99,6 +95,7 @@ const ControlPanel = styled.div`
     cursor: pointer;
     border-radius: 8px;
     color: var(--white);
+    font-size: 40px;
   }
 
   svg:hover {
@@ -106,7 +103,3 @@ const ControlPanel = styled.div`
     background-color: rgba(255, 255, 255, 0.1);
   }
 `;
-
-const ArrowIconInlineStyle = {
-  fontSize: '40px',
-};
