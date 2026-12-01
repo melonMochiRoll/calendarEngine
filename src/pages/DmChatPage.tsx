@@ -1,6 +1,5 @@
 import React, { FC, Suspense } from 'react';
 import styled from '@emotion/styled';
-import Drawer from 'Src/components/common/Drawer';
 import DmChatRoomParticipantList from 'Src/components/dm/DmChatRoomParticipantList';
 import DmChatContainer from 'Src/containers/DmChatContainer';
 import LoadingPage from 'Src/components/async/skeleton/LoadingPage';
@@ -22,9 +21,9 @@ const DmChatPage: FC = ({}) => {
           fallbackRender={(props) => <CommonFallback errorProps={props} />}>
           <Suspense fallback={<LoadingPage />}>
             <DmChatContainer />
-            <Drawer>
+            <RightAside>
               <DmChatRoomParticipantList />
-            </Drawer>
+            </RightAside>
           </Suspense>
         </ErrorBoundary>
       </ContentWrapper>
@@ -45,4 +44,16 @@ const Block = styled.div`
 const ContentWrapper = styled.div`
   display: flex;
   height: 100%;
+`;
+
+const RightAside = styled.aside`
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: 450px;
+  height: 100%;
+  padding: 20px 10px 0 10px;
+  border: 1px solid var(--light-gray);
+  background-color: var(--dark-gray);
+  overflow: hidden;
 `;

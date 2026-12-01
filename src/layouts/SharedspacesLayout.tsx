@@ -1,7 +1,6 @@
 import React, { FC, Suspense, useEffect } from 'react';
 import styled from '@emotion/styled';
 import { Outlet, useLocation } from 'react-router-dom';
-import Drawer from 'Components/common/Drawer';
 import TodoContainer from 'Containers/TodoContainer';
 import Sidebar from 'Src/layouts/Sidebar';
 import SharedspaceHeader from 'Src/layouts/SharedspaceHeader';
@@ -41,13 +40,13 @@ const SharedspacesLayout: FC<SharedspacesLayoutProps> = ({}) => {
             fallbackRender={(props) => <CommonFallback errorProps={props} />}>
             <Outlet />
           </ErrorBoundary>
-          <Drawer>
+          <RightAside>
             {todoTime ?
               <TodoContainer todoTime={todoTime} />
               :
               <SharedspaceMemberContainer />
             }
-          </Drawer>
+          </RightAside>
         </ContentWrapper>
       </PageWrapper>
     </Block>
@@ -72,4 +71,16 @@ const PageWrapper = styled.div`
 const ContentWrapper = styled.div`
   display: flex;
   height: 95%;
+`;
+
+const RightAside = styled.aside`
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: 450px;
+  height: 100%;
+  padding: 20px 10px 0 10px;
+  border: 1px solid var(--light-gray);
+  background-color: var(--dark-gray);
+  overflow: hidden;
 `;
