@@ -105,7 +105,7 @@ const DmChatRoomParticipantItem: FC<DmChatRoomParticipantsItemProps> = ({
           anchorEl={anchorEl}
           open={open}
           onClick={onClose}
-          anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
+          anchorOrigin={{ vertical: 'bottom', horizontal: 'left' }}
           transformOrigin={{ vertical: 'top', horizontal: 'center' }}
           sx={muiMenuDarkModeSx}>
             <MenuItem onClick={() => handleCreateDmChatRoom(participant.UserId)}>
