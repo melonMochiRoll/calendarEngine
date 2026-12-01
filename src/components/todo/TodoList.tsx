@@ -7,7 +7,6 @@ import { getTodoHeight, renderTime, timeToDayjs } from 'Lib/utilFunction';
 import TodoBlank from './TodoBlank';
 import { useTodosByMonth } from 'Src/hooks/queries/useTodosByMonth';
 import { useAppSelector } from 'Src/hooks/reduxHooks';
-import TodoNull from './TodoNull';
 
 interface TodoListProps {};
 
@@ -17,10 +16,10 @@ const TodoList: FC<TodoListProps> = ({}) => {
   const todoData = todosData[todoTime];
 
   return (
-    <>
+    <Block>
     {
       todoData?.length ?
-        <Block>
+        <>
           <ListHeader>
             <TimeDiv>
               <TimeSpan>{renderTime(todoData[0]?.startTime)}</TimeSpan>
@@ -69,10 +68,10 @@ const TodoList: FC<TodoListProps> = ({}) => {
               })
             }
           </ListBody>
-        </Block> :
-        <TodoNull />
+        </> :
+        <TodoNullSpan>새 Todo를 작성해보세요!</TodoNullSpan>
     }
-    </>
+    </Block>
   );
 };
 
@@ -118,4 +117,12 @@ const TimeSpan = styled.span`
 const ListBody = styled.div`
   display: flex;
   flex-direction: column;
+`;
+
+const TodoNullSpan = styled.span`
+  margin-top: 150px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 600;
+  color: #9298a1;
 `;
