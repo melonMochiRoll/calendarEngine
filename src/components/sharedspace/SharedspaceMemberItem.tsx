@@ -127,7 +127,7 @@ const SharedspaceMemberItem: FC<SharedspaceMemberItemProps> = ({
 
   return (
     <ParticipantLi hoverMenuId={hoverMenuId}>
-      <ProfileImageWrapper onClick={() => {}}>
+      <ProfileImageWrapper>
         <ProfileAvatar
           ProfileImage={member.ProfileImage}
           email={member.email}
