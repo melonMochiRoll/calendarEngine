@@ -11,6 +11,7 @@ import { PATHS } from 'Src/constants/paths';
 import { toast } from 'react-toastify';
 import { sendFriendship } from 'Src/api/friendshipsApi';
 import { AxiosError } from 'axios';
+import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
 
 interface DmChatRoomParticipantsItemProps {
   participant: TChatRoomParticipant,
@@ -24,6 +25,7 @@ const DmChatRoomParticipantItem: FC<DmChatRoomParticipantsItemProps> = ({
   const navigate = useNavigate();
   const isSubmitting = useRef(false);
   const [ isSent, setIsSent ] = useState(false);
+  const hoverMenuId = 'hoverMenu';
 
   const {
     anchorEl,
@@ -72,8 +74,8 @@ const DmChatRoomParticipantItem: FC<DmChatRoomParticipantsItemProps> = ({
   };
 
   return (
-    <ParticipantLi>
-      <ProfileImageWrapper onClick={(e) => !isMe && onOpen(e)}>
+    <ParticipantLi hoverMenuId={hoverMenuId}>
+      <ProfileImageWrapper>
         <ProfileAvatar
           ProfileImage={participant.ProfileImage}
           email={participant.email}
@@ -83,6 +85,19 @@ const DmChatRoomParticipantItem: FC<DmChatRoomParticipantsItemProps> = ({
         <NicknameSpan>{participant.nickname}</NicknameSpan>
         <EmailSpan>{participant.email}</EmailSpan>
       </InfoWrapper>
+      {
+        !isMe &&
+        <HoverMenu id={hoverMenuId}>
+          <Button
+            disabled={isMe}
+            onClick={(e) => {
+              e.stopPropagation();
+              onOpen(e);
+            }}>
+            <MoreHorizIcon fontSize='large' />
+          </Button>
+        </HoverMenu>
+      }
       {
         anchorEl &&
         <Menu
@@ -107,13 +122,22 @@ const DmChatRoomParticipantItem: FC<DmChatRoomParticipantsItemProps> = ({
 
 export default DmChatRoomParticipantItem;
 
-const ParticipantLi = styled.li`
+const ParticipantLi = styled.li<{ hoverMenuId?: string }>`
+  position: relative;
   display: flex;
   align-items: center;
   width: 100%;
   height: 65px;
   list-style: none;
   gap: 10px;
+
+  &:hover {
+    background-color: rgba(0, 0, 0, 0.1);
+
+    #${({hoverMenuId}) => hoverMenuId} {
+      visibility: visible;
+    }
+  }
 `;
 
 const ProfileImageWrapper = styled.div`
@@ -139,4 +163,28 @@ const NicknameSpan = styled.span`
 const EmailSpan = styled.span`
   font-size: 16px;
   color: var(--gray-6);
+`;
+
+const Button = styled.button`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--white);
+  border: none;
+  border-radius: 12px;
+  background-color: transparent;
+  cursor: pointer;
+  transition: all 0.1s linear;
+
+  &:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+`;
+
+const HoverMenu = styled.div`
+  position: absolute;
+  visibility: hidden;
+  top: 0;
+  right: 0;
+  padding: 15px;
 `;
