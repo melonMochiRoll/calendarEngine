@@ -1,7 +1,6 @@
 import React, { FC, Suspense } from 'react';
 import styled from '@emotion/styled';
 import TodoList from 'Components/todo/TodoList';
-import TodoHeader from 'Components/todo/TodoHeader';
 import LoadingCircular from 'Src/components/async/skeleton/LoadingCircular';
 import { ErrorBoundary } from 'react-error-boundary';
 import TodoFallback from 'Src/components/async/fallbackUI/TodoFallback';
@@ -36,7 +35,6 @@ const TodoContainer: FC<TodoContainerProps> = ({ todoTime }) => {
         resetKeys={[location.pathname]}
         fallbackRender={(props) => <TodoFallback errorProps={props} />}>
         <Suspense fallback={<LoadingCircular />}>
-          <TodoHeader />
           <TodoList />
         </Suspense>
       </ErrorBoundary>
@@ -69,5 +67,5 @@ const Title = styled.h1`
   font-weight: 800;
   color: var(--white);
   margin-top: 0px;
-  margin-bottom: 10px;
+  margin-bottom: 30px;
 `;
