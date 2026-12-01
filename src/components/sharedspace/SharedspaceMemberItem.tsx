@@ -202,7 +202,7 @@ const ParticipantLi = styled.li<{ hoverMenuId?: string }>`
   align-items: center;
   width: 100%;
   height: 65px;
-  padding: 5px 10px;
+  padding: 5px 0;
   list-style: none;
   gap: 10px;
 
