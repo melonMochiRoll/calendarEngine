@@ -63,7 +63,7 @@ const ParticipantSection = styled.section`
   display: flex;
   flex-direction: column;
   min-height: 0;
-  padding: 5px 10px;
+  padding: 0 10px 100px 10px;
   gap: 10px;
   overflow-y: auto;
 `;
