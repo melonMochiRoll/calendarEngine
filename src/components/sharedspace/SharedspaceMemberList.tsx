@@ -64,7 +64,7 @@ const MemberSection = styled.section`
   flex-direction: column;
   width: 100%;
   min-height: 0;
-  padding: 0 10px;
+  padding: 0 10px 100px 10px;
   gap: 10px;
   overflow-y: auto;
 `;
