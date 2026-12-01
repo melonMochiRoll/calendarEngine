@@ -93,6 +93,7 @@ const ControlPanel = styled.div`
   align-items: end;
   padding: 5px 10px;
   gap: 10px;
+  transition: all 0.1s linear;
 
   svg {
     cursor: pointer;
@@ -101,6 +102,7 @@ const ControlPanel = styled.div`
   }
 
   svg:hover {
+    color: var(--blue);
     background-color: rgba(255, 255, 255, 0.1);
   }
 `;
