@@ -1,22 +1,33 @@
 import React, { FC, Fragment } from 'react';
 import styled from '@emotion/styled';
-import { TTodoPayload } from 'Typings/types';
+import { ModalName, TTodoPayload } from 'Typings/types';
 import TodoItem from './TodoItem';
 import { TODO_PALETTE } from 'Constants/calendar';
 import { getTodoHeight, renderTime, timeToDayjs } from 'Lib/utilFunction';
 import TodoBlank from './TodoBlank';
 import { useTodosByMonth } from 'Src/hooks/queries/useTodosByMonth';
-import { useAppSelector } from 'Src/hooks/reduxHooks';
+import { useAppDispatch, useAppSelector } from 'Src/hooks/reduxHooks';
+import { openModal } from 'Src/features/modalSlice';
+import { useSharedspace } from 'Src/hooks/queries/useSharedspace';
 
 interface TodoListProps {};
 
 const TodoList: FC<TodoListProps> = ({}) => {
+  const dispatch = useAppDispatch();
   const { data: todosData } = useTodosByMonth();
   const { todoTime } = useAppSelector(state => state.todoTime);
   const todoData = todosData[todoTime];
 
+  const { data: spaceData } = useSharedspace();
+  const { permission } = spaceData;
+
+  const handleOpenTodoInput = (isMember: boolean) => {
+    if (!isMember) return; 
+    dispatch(openModal({ name: ModalName.TODO_INPUT }));
+  };
+
   return (
-    <Block>
+    <Block isMember={permission.isMember} onClick={() => handleOpenTodoInput(permission.isMember)}>
     {
       todoData?.length ?
         <>
@@ -77,7 +88,7 @@ const TodoList: FC<TodoListProps> = ({}) => {
 
 export default TodoList;
 
-const Block = styled.div`
+const Block = styled.div<{ isMember: boolean }>`
   display: flex;
   width: 100%;
   height: 75%;
@@ -86,6 +97,15 @@ const Block = styled.div`
   flex-direction: column;
   background-color: var(--black);
   overflow: auto;
+  cursor: ${({isMember}) => isMember ? 'pointer' : 'auto'};
+
+  &:hover {
+    ${({isMember}) =>
+      isMember ?
+      'background-color: rgba(0, 0, 0, 0.4)' :
+      'var(--black)'
+    };
+  }
 `;
 
 const ListHeader = styled.div`
