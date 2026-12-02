@@ -37,6 +37,10 @@ const Nav = styled.nav`
   background-color: var(--dark-gray);
   gap: 10px;
   z-index: 1;
+
+  @media (max-width: 1024px) {
+    width: 50px;
+  }
 `;
 
 const IconButton = styled.div<{ active?: boolean }>`
@@ -62,5 +66,17 @@ const IconButton = styled.div<{ active?: boolean }>`
   &:hover {
     color: var(--white);
     background-color: rgba(255, 255, 255, 0.2);
+  }
+
+  @media (max-width: 1024px) {
+    justify-content: center;
+
+    svg {
+      margin-right: 0;
+    }
+
+    span {
+      display: none;
+    }
   }
 `;

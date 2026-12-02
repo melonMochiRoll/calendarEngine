@@ -176,6 +176,18 @@ const IconButton = styled.div<{ active?: boolean }>`
     color: var(--white);
     background-color: rgba(255, 255, 255, 0.2);
   }
+
+  @media (max-width: 1024px) {
+    justify-content: center;
+
+    svg {
+      margin-right: 0;
+    }
+
+    span {
+      display: none;
+    }
+  }
 `;
 
 const GroupDivider = styled.div`
@@ -194,6 +206,10 @@ const GroupDivider = styled.div`
   svg {
     color: var(--gray-5);
     cursor: pointer;
+  }
+
+  @media (max-width: 1024px) {
+    visibility: hidden;
   }
 `;
 
