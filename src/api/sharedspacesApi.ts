@@ -3,10 +3,6 @@ import { axiosInstance } from "./axiosInstance";
 import axios from "axios";
 
 export const getSharedspace = async (SharedspaceId: string | undefined) => {
-  if (!SharedspaceId) {
-    return;
-  }
-
   const { data } = await axiosInstance
     .get(`/api/sharedspaces/${SharedspaceId}/view`);
 
@@ -64,10 +60,6 @@ export const getSharedspaceMembers = async (
   SharedspaceId: string | undefined,
   beforeUserId?: string,
 ): Promise<TSharedspaceMembersResponse> => {
-  if (!SharedspaceId) {
-    return { members: [], hasMoreData: false, memberCount: 0 };
-  }
-  
   const { data } = await axiosInstance.get(
     `/api/sharedspaces/${SharedspaceId}/members`, {
       params: {

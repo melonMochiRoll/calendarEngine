@@ -6,10 +6,6 @@ export const getTodosByMonth = async (
   year: string,
   month: string,
 ) => {
-  if (!SharedspaceId) {
-    return;
-  }
-
   const { data } = await axiosInstance
     .get(`/api/sharedspaces/${SharedspaceId}/todos?date=${year}-${month}`);
 
@@ -23,10 +19,6 @@ export const createTodo = async (
   endTime: string,
   SharedspaceId: string | undefined,
 ) => {
-  if (!SharedspaceId) {
-    return;
-  }
-
   await axiosInstance
     .post(`/api/sharedspaces/${SharedspaceId}/todos`, {
       description,
@@ -44,10 +36,6 @@ export const updateTodo = async (
   endTime: string,
   SharedspaceId: string | undefined,
 ) => {
-  if (!SharedspaceId) {
-    return;
-  }
-
   await axiosInstance
     .put(`/api/sharedspaces/${SharedspaceId}/todos`, {
       id,
@@ -62,10 +50,6 @@ export const deleteTodo = async (
   todoId: string,
   SharedspaceId: string | undefined,
 ) => {
-  if (!SharedspaceId) {
-    return;
-  }
-
   await axiosInstance
     .delete(`/api/sharedspaces/${SharedspaceId}/todos/${todoId}`);
 };
@@ -75,10 +59,6 @@ export const searchTodos = async (
   query: string,
   beforeTodoId?: string,
 ): Promise<TSearchTodoResponse> => {
-  if (!query || !SharedspaceId) {
-    return { todos: [], hasMoreData: false };
-  }
-  
   const { data } = await axiosInstance.get(
     `/api/sharedspaces/${SharedspaceId}/todos/search`, {
       params: {

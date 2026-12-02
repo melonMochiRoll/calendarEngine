@@ -62,10 +62,6 @@ export const searchUsers = async (
   query: string,
   beforeUserId?: string,
 ): Promise<TSearchUsersForFriendshipResponse> => {
-  if (!query) {
-    return { users: [], hasMoreData: false };
-  }
-
   const { data } = await axiosInstance
     .get(`/api/friendships/search`, {
       params: {

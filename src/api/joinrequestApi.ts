@@ -5,10 +5,6 @@ export const getJoinRequest = async (
   SharedspaceId: string | undefined,
   beforeJoinRequestId?: string,
 ): Promise<TJoinRequestsResponse> => {
-  if (!SharedspaceId) {
-    return { joinRequests: [], hasMoreData: false };
-  }
-
   const { data } = await axiosInstance
     .get(`api/sharedspaces/${SharedspaceId}/joinrequest`, {
       params: {
@@ -34,10 +30,6 @@ export const resolveJoinRequest = async (
   id: string,
   RoleName: string,
 ) => {
-  if (!SharedspaceId) {
-    return;
-  }
-
   await axiosInstance
     .post(`api/sharedspaces/${SharedspaceId}/joinrequest/${id}/resolve`, {
       RoleName,
@@ -48,10 +40,6 @@ export const rejectJoinRequest = async (
   SharedspaceId: string | undefined,
   id: string,
 ) => {
-  if (!SharedspaceId) {
-    return;
-  }
-
   await axiosInstance
     .post(`api/sharedspaces/${SharedspaceId}/joinrequest/${id}`);
 };

@@ -5,13 +5,6 @@ export const getSharedspaceChats = async (
   ChatRoomId: string | undefined,
   beforeChatId?: string,
 ): Promise<TChatResponse> => {
-  if (!ChatRoomId) {
-    return {
-      chats: [],
-      hasMoreData: false,
-    };
-  }
-
   const { data } = await axiosInstance
     .get(`/api/sharedspaces/chatrooms/${ChatRoomId}/chats`, {
       params: {
@@ -26,13 +19,6 @@ export const getDmChats = async (
   ChatRoomId: string | undefined,
   beforeChatId?: string,
 ): Promise<TChatResponse> => {
-  if (!ChatRoomId) {
-    return {
-      chats: [],
-      hasMoreData: false,
-    };
-  }
-
   const { data } = await axiosInstance
     .get(`/api/dm/chatrooms/${ChatRoomId}/chats`, {
       params: {

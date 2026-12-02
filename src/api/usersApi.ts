@@ -35,10 +35,6 @@ export const searchUsers = async (
   query: string,
   beforeUserId?: string,
 ): Promise<TSearchUsersResponse> => {
-  if (!SharedspaceId || !query) {
-    return { users: [], hasMoreData: false }
-  }
-  
   const { data } = await axiosInstance
     .get(`/api/sharedspaces/${SharedspaceId}/users/search`, {
       params: {
