@@ -80,7 +80,7 @@ const DynamicMenus: FC = () => {
 
                 return (
                   <React.Fragment key={chatroom.id}>
-                    <IconButton
+                    <NavButton
                       active={ChatRoomId === chatroom.id}
                       onClick={() => navigate(path)}
                       onContextMenu={(e) => {
@@ -89,7 +89,7 @@ const DynamicMenus: FC = () => {
                       }}>
                       <ChatIcon />
                       <span>{chatroom.name}</span>
-                    </IconButton>
+                    </NavButton>
                     {
                       anchorEl &&
                         <Menu
@@ -120,31 +120,31 @@ const DynamicMenus: FC = () => {
       }
       {
         permission.isOwner &&
-        <IconButton onClick={() => dispatch(openModal({ name: ModalName.SHAREDSPACEMANAGER }))}>
+        <NavButton onClick={() => dispatch(openModal({ name: ModalName.SHAREDSPACEMANAGER }))}>
           <PublicIcon />
           <span>채널 관리</span>
-        </IconButton>
+        </NavButton>
       }
       {
         permission.isOwner &&
-        <IconButton onClick={() => dispatch(openModal({ name: ModalName.JOINREQUEST_MANAGER }))}>
+        <NavButton onClick={() => dispatch(openModal({ name: ModalName.JOINREQUEST_MANAGER }))}>
           <MailIcon />
           <span>권한 요청 관리</span>
-        </IconButton>
+        </NavButton>
       }
       {
         permission.isMember &&
-        <IconButton onClick={() => dispatch(openModal({ name: ModalName.SHAREDSPACE_INVITE_SEND }))}>
+        <NavButton onClick={() => dispatch(openModal({ name: ModalName.SHAREDSPACE_INVITE_SEND }))}>
           <GroupAddIcon />
           <span>유저 초대</span>
-        </IconButton>
+        </NavButton>
       }
       {
         !permission.isMember &&
-        <IconButton onClick={() => dispatch(openModal({ name: ModalName.JOINREQUEST_SENDER }))}>
+        <NavButton onClick={() => dispatch(openModal({ name: ModalName.JOINREQUEST_SENDER }))}>
           <MailReadIcon />
           <span>권한 요청</span>
-        </IconButton>
+        </NavButton>
       }
     </>
   );
@@ -152,7 +152,7 @@ const DynamicMenus: FC = () => {
 
 export default DynamicMenus;
 
-const IconButton = styled.div<{ active?: boolean }>`
+const NavButton = styled.div<{ active?: boolean }>`
   display: flex;
   align-items: center;
   height: 35px;

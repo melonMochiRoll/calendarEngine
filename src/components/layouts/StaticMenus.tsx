@@ -12,19 +12,19 @@ const StaticMenus: FC = () => {
 
   return (
     <>
-      <IconButton
+      <NavButton
         active={pageName === 'view'}
         onClick={() => navigate(`${PATHS.SHAREDSPACE_VIEW}/${SharedspaceId}`)}>
         <CalendarIcon />
         <span>캘린더</span>
-      </IconButton>
+      </NavButton>
     </>
   );
 };
 
 export default StaticMenus;
 
-const IconButton = styled.div<{ active?: boolean }>`
+const NavButton = styled.div<{ active?: boolean }>`
   display: flex;
   align-items: center;
   height: 35px;

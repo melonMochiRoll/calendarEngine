@@ -13,10 +13,10 @@ const Sidebar: FC = () => {
   return (
     <Nav>
       <Suspense fallback={<SkeletonMenus length={3} />}>
-        <IconButton onClick={() => navigate(PATHS.HOME)}>
+        <NavButton onClick={() => navigate(PATHS.HOME)}>
           <HomeIcon />
           <span>홈으로</span>
-        </IconButton>
+        </NavButton>
         <StaticMenus />
         <DynamicMenus />
       </Suspense>
@@ -43,7 +43,7 @@ const Nav = styled.nav`
   }
 `;
 
-const IconButton = styled.div<{ active?: boolean }>`
+const NavButton = styled.div<{ active?: boolean }>`
   display: flex;
   align-items: center;
   height: 35px;
