@@ -23,11 +23,9 @@ const MainPage: FC = () => {
           onReset={reset}
           resetKeys={[location.pathname]}
           fallbackRender={(props) => <DmChatRoomListFallback errorProps={props} />}>
-          <DmChatRoomsUl>
-            <Suspense fallback={<SkeletonDmChatRoomList />}>
-              <DmChatRoomList />
-            </Suspense>
-          </DmChatRoomsUl>
+          <Suspense fallback={<SkeletonDmChatRoomList />}>
+            <DmChatRoomList />
+          </Suspense>
         </ErrorBoundary>
         <Outlet />
       </ContentWrapper>
@@ -47,19 +45,4 @@ const Block = styled.div`
 const ContentWrapper = styled.div`
   display: flex;
   height: 100%;
-`;
-
-const DmChatRoomsUl = styled.ul`
-  display: flex;
-  flex-direction: column;
-  flex-shrink: 0;
-  align-items: center;
-  width: 300px;
-  height: 100%;
-  margin: 0;
-  padding: 0;
-  border-right: 2px solid var(--black);
-  background-color: var(--dark-gray);
-  gap: 15px;
-  z-index: 1;
 `;

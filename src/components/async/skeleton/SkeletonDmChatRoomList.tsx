@@ -12,7 +12,7 @@ const SkeletonDmChatRoomList: FC = () => {
   ];
 
   return (
-    <>
+    <DmChatRoomsUl>
       {
         skeleton.map((v: typeof skeleton[0], idx: number) => {
           return (
@@ -23,11 +23,26 @@ const SkeletonDmChatRoomList: FC = () => {
           );
         })
       }
-    </>
+    </DmChatRoomsUl>
   );
 };
 
 export default SkeletonDmChatRoomList;
+
+const DmChatRoomsUl = styled.ul`
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  align-items: center;
+  width: 300px;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border-right: 2px solid var(--black);
+  background-color: var(--dark-gray);
+  gap: 15px;
+  z-index: 1;
+`;
 
 const Li = styled.li`
   display: flex;

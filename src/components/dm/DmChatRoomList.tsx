@@ -33,7 +33,7 @@ const DmChatRoomList: FC = () => {
   const chatRooms = dmChatRoomsData.pages.flatMap(page => page.chatRooms);
 
   return (
-    <>
+    <DmChatRoomsUl>
       {
         chatRooms.map(chatRoom => {
           const { previewUsers } = chatRoom;
@@ -61,11 +61,26 @@ const DmChatRoomList: FC = () => {
           </RetryButton>
         </ErrorDiv>
       }
-    </>
+    </DmChatRoomsUl>
   );
 };
 
 export default DmChatRoomList;
+
+const DmChatRoomsUl = styled.ul`
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  align-items: center;
+  width: 300px;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border-right: 2px solid var(--black);
+  background-color: var(--dark-gray);
+  gap: 15px;
+  z-index: 1;
+`;
 
 const ChatRoomLi = styled.li<{ active?: boolean }>`
   display: flex;
