@@ -1,14 +1,17 @@
 import React, { FC, Suspense } from 'react';
 import styled from '@emotion/styled';
-import StaticMenus from 'Src/components/layouts/StaticMenus';
 import DynamicMenus from 'Src/components/layouts/DynamicMenus';
 import SkeletonMenus from 'Src/components/async/skeleton/SkeletonMenus';
 import HomeIcon from '@mui/icons-material/Home';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { PATHS } from 'Constants/paths';
+import CalendarIcon from '@mui/icons-material/CalendarMonth';
 
 const Sidebar: FC = () => {
   const navigate = useNavigate();
+  const { SharedspaceId } = useParams();
+  const location = useLocation();
+  const pageName = location.pathname.split('/')[2];
 
   return (
     <Nav>
@@ -17,7 +20,12 @@ const Sidebar: FC = () => {
           <HomeIcon />
           <span>홈으로</span>
         </NavButton>
-        <StaticMenus />
+        <NavButton
+          active={pageName === 'view'}
+          onClick={() => navigate(`${PATHS.SHAREDSPACE_VIEW}/${SharedspaceId}`)}>
+          <CalendarIcon />
+          <span>캘린더</span>
+        </NavButton>
         <DynamicMenus />
       </Suspense>
     </Nav>
