@@ -6,6 +6,7 @@ import HomeIcon from '@mui/icons-material/Home';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { PATHS } from 'Constants/paths';
 import CalendarIcon from '@mui/icons-material/CalendarMonth';
+import NavButton from 'Src/components/layouts/NavButton';
 
 const Sidebar: FC = () => {
   const navigate = useNavigate();
@@ -51,40 +52,40 @@ const Nav = styled.nav`
   }
 `;
 
-const NavButton = styled.div<{ active?: boolean }>`
-  display: flex;
-  align-items: center;
-  height: 35px;
-  padding: 5px 10px;
-  color: var(--white);
-  border-radius: 8px;
-  cursor: pointer;
-  ${({ active }) => active ? 'background-color: rgba(255, 255, 255, 0.1);' : ''}
+// const NavButton = styled.div<{ active?: boolean }>`
+//   display: flex;
+//   align-items: center;
+//   height: 35px;
+//   padding: 5px 10px;
+//   color: var(--white);
+//   border-radius: 8px;
+//   cursor: pointer;
+//   ${({ active }) => active ? 'background-color: rgba(255, 255, 255, 0.1);' : ''}
 
-  svg {
-    margin-right: 10px;
-  }
+//   svg {
+//     margin-right: 10px;
+//   }
 
-  span {
-    font-size: 16px;
-    font-weight: 600;
-    text-align: center;
-  }
+//   span {
+//     font-size: 16px;
+//     font-weight: 600;
+//     text-align: center;
+//   }
 
-  &:hover {
-    color: var(--white);
-    background-color: rgba(255, 255, 255, 0.2);
-  }
+//   &:hover {
+//     color: var(--white);
+//     background-color: rgba(255, 255, 255, 0.2);
+//   }
 
-  @media (max-width: 1024px) {
-    justify-content: center;
+//   @media (max-width: 1024px) {
+//     justify-content: center;
 
-    svg {
-      margin-right: 0;
-    }
+//     svg {
+//       margin-right: 0;
+//     }
 
-    span {
-      display: none;
-    }
-  }
-`;
+//     span {
+//       display: none;
+//     }
+//   }
+// `;
