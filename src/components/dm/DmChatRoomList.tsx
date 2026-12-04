@@ -80,6 +80,10 @@ const DmChatRoomsUl = styled.ul`
   background-color: var(--dark-gray);
   gap: 15px;
   z-index: 1;
+
+  @media (max-width: 1024px) {
+    width: 75px;
+  }
 `;
 
 const ChatRoomLi = styled.li<{ active?: boolean }>`
@@ -96,6 +100,10 @@ const ChatRoomLi = styled.li<{ active?: boolean }>`
   &:hover {
     background-color: rgba(255, 255, 255, 0.1);
   }
+
+  @media (max-width: 1024px) {
+    justify-content: center;
+  }
 `;
 
 const PreviewIcon = styled.img`
@@ -108,6 +116,10 @@ const ChatRoomTitle = styled.h1`
   font-size: 20px;
   word-break: keep-all;
   overflow-wrap: break-word;
+
+  @media (max-width: 1024px) {
+    display: none;
+  }
 `;
 
 const ErrorDiv = styled.div`
