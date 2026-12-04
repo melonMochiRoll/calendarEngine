@@ -8,9 +8,7 @@ interface SharedspaceHeaderProps {};
 const SharedspaceHeader: FC<SharedspaceHeaderProps> = ({}) => {
   return (
     <Header>
-      <SpaceInfoWrapper>
-        <RenderSpaceTitle />
-      </SpaceInfoWrapper>
+      <RenderSpaceTitle />
       <RenderUserProfile />
     </Header>
   );
@@ -27,13 +25,4 @@ const Header = styled.header`
   border-bottom: 1px solid var(--light-gray);
   background-color: var(--black);
   z-index: 1;
-`;
-
-const SpaceInfoWrapper = styled.div`
-  display: flex;
-  justify-content: space-between;
-  flex-grow: 1;
-  flex-shrink: 1;
-  align-items: center;
-  padding: 0 25px;
 `;
