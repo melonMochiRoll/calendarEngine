@@ -133,7 +133,6 @@ const Block = styled.div`
   align-items: center;
   flex-shrink: 0;
   width: 450px;
-  padding: 0 50px;
   gap: 15px;
 `;
 

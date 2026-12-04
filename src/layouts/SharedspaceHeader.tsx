@@ -23,7 +23,7 @@ const Header = styled.header`
   justify-content: space-between;
   align-items: center;
   height: 50px;
-  padding: 30px 0;
+  padding: 30px;
   border-bottom: 1px solid var(--light-gray);
   background-color: var(--black);
   z-index: 1;
