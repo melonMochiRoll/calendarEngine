@@ -22,9 +22,7 @@ const RenderSpaceTitle: FC = () => {
       await updateSharedspaceName(value, spaceData?.id);
       await qc.refetchQueries({ queryKey: [GET_SHAREDSPACE_KEY, spaceData?.id] });
     } catch (err) {
-      toast.error(waitingMessage, {
-        ...defaultToastOption,
-      });
+      toast.error(waitingMessage, defaultToastOption);
       throw err;
     }
   };
