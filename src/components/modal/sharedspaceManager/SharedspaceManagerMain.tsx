@@ -1,7 +1,7 @@
 import React, { FC, useState } from 'react';
 import styled from '@emotion/styled';
 import { useSharedspace } from 'Hooks/queries/useSharedspace';
-import { updateSharedspacePrivate } from 'Api/sharedspacesApi';
+import { updateSharedspaceName, updateSharedspacePrivate } from 'Api/sharedspacesApi';
 import { useQueryClient } from '@tanstack/react-query';
 import { useParams } from 'react-router-dom';
 import { GET_SHAREDSPACE_KEY } from 'Constants/queryKeys';
@@ -10,6 +10,8 @@ import ShieldIcon from '@mui/icons-material/VerifiedUser';
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
 import useMenu from 'Hooks/utils/useMenu';
 import { CircularProgress, Menu, MenuItem } from '@mui/material';
+import EditIcon from '@mui/icons-material/Edit';
+import useInput from 'Src/hooks/utils/useInput';
 
 interface SharedspaceManagerMainProps {};
 
@@ -19,6 +21,7 @@ const SharedspaceManagerMain: FC<SharedspaceManagerMainProps> = ({}) => {
   const [ isLoading, setIsLoading ] = useState(false);
 
   const { data: spaceData } = useSharedspace();
+  const [ spaceName, onChangeSpaceName ] = useInput(spaceData.name);
   const [ error, setError ] = useState('');
 
   const {
@@ -27,6 +30,17 @@ const SharedspaceManagerMain: FC<SharedspaceManagerMainProps> = ({}) => {
     onOpen,
     onClose,
   } = useMenu();
+
+  const handleUpdateSharedspaceName = async (e: React.FormEvent<HTMLFormElement>, spaceName: string) => {
+    e.preventDefault();
+
+    try {
+      await updateSharedspaceName(spaceName, spaceData.id);
+      await qc.refetchQueries({ queryKey: [GET_SHAREDSPACE_KEY, SharedspaceId] });
+    } catch (err) {
+      setError(waitingMessage);
+    }
+  };
 
   const handleUpdateSharedspacePrivate = async (e: React.MouseEvent<HTMLLIElement, MouseEvent>, Private: boolean) => {
     if (!SharedspaceId) return;
@@ -42,6 +56,20 @@ const SharedspaceManagerMain: FC<SharedspaceManagerMainProps> = ({}) => {
 
   return (
     <Main>
+      <EditorDiv>
+        <Top>
+          <EditIcon fontSize='large' sx={{ marginRight: '15px' }}/>
+          <Title>스페이스 이름 변경</Title>
+        </Top>
+        <Bottom>
+          <form onSubmit={(e) => handleUpdateSharedspaceName(e, spaceName)}>
+            <Input
+              type='text'
+              value={spaceName}
+              onChange={onChangeSpaceName} />
+          </form>
+        </Bottom>
+      </EditorDiv>
       <PrivateDiv>
         <Top>
           <ShieldIcon fontSize='large' sx={{ marginRight: '15px' }}/>
@@ -96,7 +124,7 @@ const Main = styled.div`
   width: 100%;
   height: 85%;
   color: var(--white);
-  padding: 1% 0;
+  padding: 20px 10px;
 `;
 
 const ErrorSpan = styled.span`
@@ -110,13 +138,13 @@ const PrivateDiv = styled.div`
   justify-content: center;
   width: 100%;
   height: 100%;
+  padding: 20px 0;
 `;
 
 const Top = styled.div`
   display: flex;
   align-items: center;
-  margin-bottom: 15px;
-  padding: 0 5%;
+  padding: 0 15px;
 `;
 
 const Title = styled.h2`
@@ -129,7 +157,7 @@ const Bottom = styled.div`
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 0 5%;
+  padding: 0 15px;
 `;
 
 const PrivateSwitch = styled.button`
@@ -148,4 +176,24 @@ const PrivateSwitch = styled.button`
 
 const Span = styled.span`
   font-size: 22px;
+`;
+
+const EditorDiv = styled.div`
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 20px 0;
+`;
+
+const Input = styled.input`
+  width: 300px;
+  padding: 10px 20px;
+  color: var(--white);
+  font-size: 24px;
+  background-color: var(--black);
+  border: none;
+  border-bottom: 1px solid var(--light-gray);
+  outline: none;
 `;
