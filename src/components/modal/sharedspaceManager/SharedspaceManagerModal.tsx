@@ -23,7 +23,6 @@ const Block = styled.div`
   display: flex;
   flex-direction: column;
   width: 650px;
-  height: 300px;
   border: 1px solid #1d2126;
   border-radius: 15px;
   background-color: var(--black);
