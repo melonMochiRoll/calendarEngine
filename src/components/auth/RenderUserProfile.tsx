@@ -132,7 +132,7 @@ const Block = styled.div`
   justify-content: flex-end;
   align-items: center;
   flex-shrink: 0;
-  width: 450px;
+  width: 200px;
   gap: 15px;
 `;
 
