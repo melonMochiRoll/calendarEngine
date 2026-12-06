@@ -1,14 +1,16 @@
 import React, { FC } from 'react';
 import styled from '@emotion/styled';
 import RenderUserProfile from 'Components/auth/RenderUserProfile';
-import RenderSpaceTitle from 'Src/components/layouts/RenderSpaceTitle';
+import { useSharedspace } from 'Src/hooks/queries/useSharedspace';
 
 interface SharedspaceHeaderProps {};
 
 const SharedspaceHeader: FC<SharedspaceHeaderProps> = ({}) => {
+  const { data: spaceData } = useSharedspace();
+
   return (
     <Header>
-      <RenderSpaceTitle />
+      <SpaceTitle>{spaceData.name}</SpaceTitle>
       <RenderUserProfile />
     </Header>
   );
@@ -25,4 +27,10 @@ const Header = styled.header`
   border-bottom: 1px solid var(--light-gray);
   background-color: var(--black);
   z-index: 1;
+`;
+
+const SpaceTitle = styled.h1`
+  font-size: 28px;
+  color: var(--white);
+  margin: 0;
 `;
