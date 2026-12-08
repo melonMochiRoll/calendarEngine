@@ -83,6 +83,16 @@ export const updateSharedspaceMember = async (
     });
 };
 
+export const updateSharedspaceSettings = async (
+  SharedspaceId: string,
+  settings: { name?: string, private?: boolean },
+) => {
+  await axiosInstance
+    .patch(`/api/sharedspaces/${SharedspaceId}/settings`, {
+      ...settings,
+    });
+};
+
 export const updateSharedspacePrivate = async (
   SharedspaceId: string | undefined,
   Private: boolean,
