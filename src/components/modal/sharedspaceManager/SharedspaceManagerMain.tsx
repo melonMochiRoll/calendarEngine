@@ -23,8 +23,8 @@ const SharedspaceManagerMain: FC<SharedspaceManagerMainProps> = ({}) => {
   const [ error, setError ] = useState('');
 
   const { data: spaceData } = useSharedspace();
-  const [ spaceName, onChangeSpaceName ] = useInput(spaceData.name);
-  const [ spacePrivate, setSpacePrivate ] = useState(spaceData.private);
+  const [ localName, onChangelocalName ] = useInput(spaceData.name);
+  const [ localPrivate, setlocalPrivate ] = useState(spaceData.private);
 
   const onSubmit = async (
     e: React.FormEvent<HTMLFormElement>,
@@ -49,30 +49,30 @@ const SharedspaceManagerMain: FC<SharedspaceManagerMainProps> = ({}) => {
   };
 
   return (
-    <Form onSubmit={(e) => onSubmit(e, { name: spaceName, private: spacePrivate })} noValidate>
+    <Form onSubmit={(e) => onSubmit(e, { name: localName, private: localPrivate })} noValidate>
       <EditorDiv>
         <Label htmlFor='space-name'>
           <EditIcon fontSize='large' sx={{ marginRight: '15px' }}/>
           <Title>스페이스 이름 변경</Title>
-          {spaceData.name !== spaceName && <Notifier>*</Notifier>}
+          {spaceData.name !== localName && <Notifier>*</Notifier>}
         </Label>
         <InputDiv>
           <Input
             id='space-name'
             type='text'
-            value={spaceName}
-            onChange={onChangeSpaceName} />
+            value={localName}
+            onChange={onChangelocalName} />
         </InputDiv>
       </EditorDiv>
       <PrivateDiv>
         <Label htmlFor='space-private'>
           <ShieldIcon fontSize='large' sx={{ marginRight: '15px' }}/>
           <Title>액세스 권한 설정</Title>
-          {spaceData.private !== spacePrivate && <Notifier>*</Notifier>}
+          {spaceData.private !== localPrivate && <Notifier>*</Notifier>}
         </Label>
         <InputDiv>
           <Span>이 스페이스를</Span>
-          <Select id='space-private' onChange={(e) => setSpacePrivate(Boolean(+e.target.value))}>
+          <Select id='space-private' onChange={(e) => setlocalPrivate(Boolean(+e.target.value))}>
             <option value='1' selected={spaceData.private}>권한이 있는 유저</option>
             <option value='0' selected={!spaceData.private}>모든 유저</option>
           </Select>
