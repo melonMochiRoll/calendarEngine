@@ -1,122 +1,97 @@
 import React, { FC, useState } from 'react';
 import styled from '@emotion/styled';
 import { useSharedspace } from 'Hooks/queries/useSharedspace';
-import { updateSharedspaceName, updateSharedspacePrivate } from 'Api/sharedspacesApi';
+import { updateSharedspaceSettings } from 'Api/sharedspacesApi';
 import { useQueryClient } from '@tanstack/react-query';
 import { useParams } from 'react-router-dom';
 import { GET_SHAREDSPACE_KEY } from 'Constants/queryKeys';
-import { muiMenuDarkModeSx, waitingMessage } from 'Constants/notices';
+import { waitingMessage } from 'Constants/notices';
 import ShieldIcon from '@mui/icons-material/VerifiedUser';
-import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
-import useMenu from 'Hooks/utils/useMenu';
-import { CircularProgress, Menu, MenuItem } from '@mui/material';
+import { CircularProgress } from '@mui/material';
 import EditIcon from '@mui/icons-material/Edit';
 import useInput from 'Src/hooks/utils/useInput';
+import { useAppDispatch } from 'Src/hooks/reduxHooks';
+import { closeModal } from 'Src/features/modalSlice';
 
 interface SharedspaceManagerMainProps {};
 
 const SharedspaceManagerMain: FC<SharedspaceManagerMainProps> = ({}) => {
   const { SharedspaceId } = useParams();
   const qc = useQueryClient();
+  const dispatch = useAppDispatch();
   const [ isLoading, setIsLoading ] = useState(false);
+  const [ error, setError ] = useState('');
 
   const { data: spaceData } = useSharedspace();
   const [ spaceName, onChangeSpaceName ] = useInput(spaceData.name);
-  const [ error, setError ] = useState('');
+  const [ spacePrivate, setSpacePrivate ] = useState(spaceData.private);
 
-  const {
-    anchorEl,
-    open,
-    onOpen,
-    onClose,
-  } = useMenu();
-
-  const handleUpdateSharedspaceName = async (e: React.FormEvent<HTMLFormElement>, spaceName: string) => {
+  const onSubmit = async (
+    e: React.FormEvent<HTMLFormElement>,
+    values: { name: string, private: boolean },
+  ) => {
     e.preventDefault();
+    setIsLoading(true);
+
+    const changes: { name?: string, private?: boolean } = {};
+    if (spaceData.name !== values.name) changes.name = values.name;
+    if (spaceData.private !== values.private) changes.private = values.private;
 
     try {
-      await updateSharedspaceName(spaceName, spaceData.id);
+      await updateSharedspaceSettings(spaceData.id, changes);
       await qc.refetchQueries({ queryKey: [GET_SHAREDSPACE_KEY, SharedspaceId] });
+      dispatch(closeModal());
     } catch (err) {
       setError(waitingMessage);
-    }
-  };
-
-  const handleUpdateSharedspacePrivate = async (e: React.MouseEvent<HTMLLIElement, MouseEvent>, Private: boolean) => {
-    if (!SharedspaceId) return;
-    onClose(e);
-
-    try {
-      await updateSharedspacePrivate(SharedspaceId, Private);
-      await qc.refetchQueries({ queryKey: [GET_SHAREDSPACE_KEY, SharedspaceId] });
-    } catch (err) {
-      setError(waitingMessage);
+    } finally {
+      setIsLoading(false);
     }
   };
 
   return (
-    <Main>
+    <Form onSubmit={(e) => onSubmit(e, { name: spaceName, private: spacePrivate })} noValidate>
       <EditorDiv>
-        <Top>
+        <Label htmlFor='space-name'>
           <EditIcon fontSize='large' sx={{ marginRight: '15px' }}/>
           <Title>스페이스 이름 변경</Title>
-        </Top>
-        <Bottom>
-          <form onSubmit={(e) => handleUpdateSharedspaceName(e, spaceName)}>
-            <Input
-              type='text'
-              value={spaceName}
-              onChange={onChangeSpaceName} />
-          </form>
-        </Bottom>
+          {spaceData.name !== spaceName && <Notifier>*</Notifier>}
+        </Label>
+        <InputDiv>
+          <Input
+            id='space-name'
+            type='text'
+            value={spaceName}
+            onChange={onChangeSpaceName} />
+        </InputDiv>
       </EditorDiv>
       <PrivateDiv>
-        <Top>
+        <Label htmlFor='space-private'>
           <ShieldIcon fontSize='large' sx={{ marginRight: '15px' }}/>
           <Title>액세스 권한 설정</Title>
-        </Top>
-        <Bottom>
+          {spaceData.private !== spacePrivate && <Notifier>*</Notifier>}
+        </Label>
+        <InputDiv>
           <Span>이 스페이스를</Span>
-          {isLoading ?
-            <CircularProgress size={30} />
-            :
-            <PrivateSwitch
-              onClick={onOpen}
-              disabled={isLoading}>
-              {spaceData.private ? '권한이 있는 유저' : '모든 유저'}
-              <ArrowDropDownIcon fontSize='large' />
-            </PrivateSwitch>
-          }
-          {
-            anchorEl &&
-            <Menu
-              aria-labelledby='demo-positioned-button'
-              anchorEl={anchorEl}
-              open={open}
-              onClick={onClose}
-              anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
-              transformOrigin={{ vertical: 'top', horizontal: 'center' }}
-              sx={{ ...muiMenuDarkModeSx, marginTop: '10px' }}>
-              {
-                <MenuItem
-                  onClick={(e) => handleUpdateSharedspacePrivate(e, !spaceData.private)}
-                  sx={{ fontSize: '20px', fontWeight: '500' }}>
-                  <span>{!spaceData.private ? '권한이 있는 유저' : '모든 유저'}</span>
-                </MenuItem>
-              }
-            </Menu>
-          }
+          <Select id='space-private' onChange={(e) => setSpacePrivate(Boolean(+e.target.value))}>
+            <option value='1' selected={spaceData.private}>권한이 있는 유저</option>
+            <option value='0' selected={!spaceData.private}>모든 유저</option>
+          </Select>
           <Span>가 접근하도록 합니다.</Span>
-        </Bottom>
+        </InputDiv>
       </PrivateDiv>
-      {error && <ErrorSpan>{error}</ErrorSpan>}
-    </Main>
+      <Footer>
+        <SubmitButton type='submit' disabled={isLoading}>
+          {isLoading ? <CircularProgress size={15} /> : '저장'}
+        </SubmitButton>
+        {error && <ErrorSpan>{error}</ErrorSpan>}
+      </Footer>
+    </Form>
   );
 };
 
 export default SharedspaceManagerMain;
 
-const Main = styled.div`
+const Form = styled.form`
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -124,11 +99,11 @@ const Main = styled.div`
   width: 100%;
   height: 85%;
   color: var(--white);
-  padding: 20px 10px;
+  padding: 20px;
 `;
 
 const ErrorSpan = styled.span`
-  font-size: 16px;
+  font-size: 18px;
   color: var(--red);
 `;
 
@@ -141,7 +116,7 @@ const PrivateDiv = styled.div`
   padding: 20px 0;
 `;
 
-const Top = styled.div`
+const Label = styled.label`
   display: flex;
   align-items: center;
   padding: 0 15px;
@@ -153,25 +128,11 @@ const Title = styled.h2`
   font-weight: 500;
 `;
 
-const Bottom = styled.div`
+const InputDiv = styled.div`
   display: flex;
   align-items: center;
   gap: 10px;
   padding: 0 15px;
-`;
-
-const PrivateSwitch = styled.button`
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 220px;
-  font-size: 24px;
-  font-weight: 500;
-  padding-bottom: 2px;
-  border: none;
-  border-bottom: 1px solid var(--white);
-  background-color: transparent;
-  cursor: pointer;
 `;
 
 const Span = styled.span`
@@ -196,4 +157,44 @@ const Input = styled.input`
   border: none;
   border-bottom: 1px solid var(--light-gray);
   outline: none;
+`;
+
+const Select = styled.select`
+  width: 220px;
+  font-size: 20px;
+  padding: 10px;
+  border: none;
+  border-bottom: 1px solid var(--white);
+  background-color: transparent;
+  outline: none;
+`;
+
+const Footer = styled.footer`
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+`;
+
+const SubmitButton = styled.button`
+  font-size: 16px;
+  font-weight: 500;
+  border: none;
+  border-radius: 6px;
+  padding: 5px 10px;
+  color: var(--white);
+  background-color: var(--orange);
+  cursor: pointer;
+  transition: all 0.3s;
+
+  &:hover {
+    color: var(--orange);
+    background-color: var(--white);
+  }
+`;
+
+const Notifier = styled.span`
+  color: var(--orange);
+  font-size: 20px;
 `;
