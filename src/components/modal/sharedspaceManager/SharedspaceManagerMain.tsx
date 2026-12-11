@@ -165,6 +165,7 @@ const Input = styled.input`
 
 const Select = styled.select`
   width: 220px;
+  color: var(--white);
   font-size: 20px;
   padding: 10px;
   border: none;
