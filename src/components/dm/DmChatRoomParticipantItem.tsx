@@ -83,7 +83,6 @@ const DmChatRoomParticipantItem: FC<DmChatRoomParticipantsItemProps> = ({
       </ProfileImageWrapper>
       <InfoWrapper>
         <NicknameSpan>{participant.nickname}</NicknameSpan>
-        <EmailSpan>{participant.email}</EmailSpan>
       </InfoWrapper>
       {
         !isMe &&

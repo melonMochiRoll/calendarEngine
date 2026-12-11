@@ -76,7 +76,6 @@ const JoinRequestItem: FC<JoinRequestItemProps> = ({
       </Left>
       <Center>
         <Nickname>{Requestor.nickname}</Nickname>
-        <Email>{Requestor.email}</Email>
       </Center>
       <Right onClick={onOpen} disabled={isLoading}>
         {isLoading ? <CircularProgress size={30} /> : <MoreHorizIcon fontSize='large' />}

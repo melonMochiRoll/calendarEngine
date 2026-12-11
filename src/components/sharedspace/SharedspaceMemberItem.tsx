@@ -135,7 +135,6 @@ const SharedspaceMemberItem: FC<SharedspaceMemberItemProps> = ({
       </ProfileImageWrapper>
       <InfoWrapper>
         <NicknameSpan>{member.nickname}</NicknameSpan>
-        <EmailSpan>{member.email}</EmailSpan>
       </InfoWrapper>
       {
         !isMe &&
