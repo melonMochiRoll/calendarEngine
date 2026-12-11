@@ -172,6 +172,7 @@ const Right = styled.button`
   align-items: center;
   width: 20%;
   border: none;
+  color: var(--white);
   background-color: transparent;
   cursor: pointer;
 

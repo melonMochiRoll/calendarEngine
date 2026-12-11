@@ -114,6 +114,7 @@ const Button = styled.button`
   justify-content: center;
   align-items: center;
   width: 20%;
+  color: var(--white);
   font-size: 20px;
   border: none;
   background-color: transparent;
