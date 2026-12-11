@@ -172,6 +172,11 @@ const Select = styled.select`
   border-bottom: 1px solid var(--white);
   background-color: transparent;
   outline: none;
+
+  option {
+    color: var(--white);
+    background-color: var(--black);
+  }
 `;
 
 const Footer = styled.footer`
