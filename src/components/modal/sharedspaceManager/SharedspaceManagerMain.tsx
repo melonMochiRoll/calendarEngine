@@ -33,12 +33,14 @@ const SharedspaceManagerMain: FC<SharedspaceManagerMainProps> = ({}) => {
     e.preventDefault();
     setIsLoading(true);
 
-    if (values.name.length > 30) {
-      return setError('스페이스 이름의 최대 글자수는 30자 입니다.');
+    const name = (values.name ?? '').trim();
+
+    if (name.length < 2 && 30 < name.length) {
+      return setError('스페이스 이름은 2자에서 30자 사이여야 합니다.');
     }
 
     const changes: { name?: string, private?: boolean } = {};
-    if (spaceData.name !== values.name) changes.name = values.name;
+    if (spaceData.name !== values.name) changes.name = name;
     if (spaceData.private !== values.private) changes.private = values.private;
 
     try {
