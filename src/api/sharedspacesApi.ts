@@ -31,16 +31,6 @@ export const createSharedspace = async (): Promise<string> => {
   return data;
 };
 
-export const updateSharedspaceName = async (
-  name: string,
-  SharedspaceId: string,
-) => {
-  await axiosInstance
-    .patch(`api/sharedspaces/${SharedspaceId}/name`, {
-      name,
-    });
-};
-
 export const updateSharedspaceOwner = async (
   SharedspaceId: string,
   UserId: string,
@@ -90,16 +80,6 @@ export const updateSharedspaceSettings = async (
   await axiosInstance
     .patch(`/api/sharedspaces/${SharedspaceId}/settings`, {
       ...settings,
-    });
-};
-
-export const updateSharedspacePrivate = async (
-  SharedspaceId: string | undefined,
-  Private: boolean,
-) => {
-  await axiosInstance
-    .patch(`/api/sharedspaces/${SharedspaceId}/private`, {
-      private: Private,
     });
 };
 
