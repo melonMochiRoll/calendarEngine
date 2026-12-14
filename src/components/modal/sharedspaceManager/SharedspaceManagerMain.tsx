@@ -56,7 +56,7 @@ const SharedspaceManagerMain: FC<SharedspaceManagerMainProps> = ({}) => {
 
   return (
     <Form onSubmit={(e) => onSubmit(e, { name: localName, private: localPrivate })} noValidate>
-      <EditorDiv>
+      <EditorSection>
         <Label htmlFor='space-name'>
           <EditIcon fontSize='large' sx={{ marginRight: '15px' }}/>
           <Title>스페이스 이름 변경</Title>
@@ -69,8 +69,8 @@ const SharedspaceManagerMain: FC<SharedspaceManagerMainProps> = ({}) => {
             value={localName}
             onChange={onChangelocalName} />
         </InputDiv>
-      </EditorDiv>
-      <PrivateDiv>
+      </EditorSection>
+      <PrivateSection>
         <Label htmlFor='space-private'>
           <ShieldIcon fontSize='large' sx={{ marginRight: '15px' }}/>
           <Title>액세스 권한 설정</Title>
@@ -84,7 +84,7 @@ const SharedspaceManagerMain: FC<SharedspaceManagerMainProps> = ({}) => {
           </Select>
           <Span>가 접근하도록 합니다.</Span>
         </InputDiv>
-      </PrivateDiv>
+      </PrivateSection>
       <Footer>
         <SubmitButton type='submit' disabled={isLoading}>
           {isLoading ? <CircularProgress size={15} /> : '저장'}
@@ -113,7 +113,7 @@ const ErrorSpan = styled.span`
   color: var(--red);
 `;
 
-const PrivateDiv = styled.div`
+const PrivateSection = styled.section`
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -145,7 +145,7 @@ const Span = styled.span`
   font-size: 22px;
 `;
 
-const EditorDiv = styled.div`
+const EditorSection = styled.section`
   display: flex;
   flex-direction: column;
   justify-content: center;
