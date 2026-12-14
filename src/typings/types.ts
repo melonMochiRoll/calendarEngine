@@ -47,7 +47,6 @@ export type ModalPayload =
   | { name: typeof ModalName.TODO_INPUT, props?: {} }
   | { name: typeof ModalName.TODO_DETAIL, props: TodoDetailProps }
   | { name: typeof ModalName.TODO_UPDATE, props: TodoUpdateProps }
-  | { name: typeof ModalName.SHAREDSPACEMEMBERLIST, props?: {} }
   | { name: typeof ModalName.JOINREQUEST_SENDER, props?: {} }
   | { name: typeof ModalName.JOINREQUEST_MANAGER, props?: {} }
   | { name: typeof ModalName.JOINREQUEST_DETAIL, props: JoinRequestDetailProps }
