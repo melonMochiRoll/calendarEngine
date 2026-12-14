@@ -31,7 +31,7 @@ export const createSharedspace = async (): Promise<string> => {
   return data;
 };
 
-export const updateSharedspaceOwner = async (
+export const transferSharedspaceOwner = async (
   SharedspaceId: string,
   UserId: string,
 ) => {
