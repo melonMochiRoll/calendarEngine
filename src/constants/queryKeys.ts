@@ -18,3 +18,4 @@ export const GET_DM_CHATROOMS_KEY = 'getDmChatRooms';
 export const SEARCH_TODOS_KEY = 'searchTodos';
 export const SEARCH_USERS_KEY = 'searchUsers';
 export const SEARCH_USERS_FOR_FRIENDSHIP_KEY = 'searchUsersForFriendship';
+export const SEARCH_MEMBERS_KEY = 'searchMembers';
