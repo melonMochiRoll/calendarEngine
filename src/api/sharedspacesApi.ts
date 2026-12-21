@@ -1,4 +1,4 @@
-import { TSharedspaceMembersResponse, TSharedspaceMembersRoles, TSubscribedspacesResponse } from "Typings/types";
+import { TSearchUsersResponse, TSharedspaceMembersResponse, TSharedspaceMembersRoles, TSubscribedspacesResponse } from "Typings/types";
 import { axiosInstance } from "./axiosInstance";
 import axios from "axios";
 
@@ -107,4 +107,21 @@ export const uploadImageToPresignedUrl = async (
         },
       }
     );
+};
+
+export const searchMembers = async (
+  SharedspaceId: string | undefined,
+  query: string,
+  beforeUserId?: string,
+) => {
+  const { data } = await axiosInstance.get(
+    `/api/sharedspaces/${SharedspaceId}/members/search`, {
+      params: {
+        query,
+        before: beforeUserId,
+      },
+    }
+  );
+
+  return data;
 };
