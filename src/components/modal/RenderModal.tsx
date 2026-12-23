@@ -24,6 +24,7 @@ export const modals = {
   [ModalName.CHATROOM_CREATER]: React.lazy(() => import('Src/components/modal/chatroom/chatroomCreater/ChatRoomCreaterModal')),
   [ModalName.CHATROOM_UPDATER]: React.lazy(() => import('Src/components/modal/chatroom/chatroomUpdater/ChatRoomUpdaterModal')),
   [ModalName.CHATROOM_DELETER]: React.lazy(() => import('Src/components/modal/chatroom/chatroomDeleter/ChatRoomDeleterModal')),
+  [ModalName.SHAREDSPACE_MEMBER_SEARCH]: React.lazy(() => import('Src/components/modal/sharedspaceMemberSearch/SharedspaceMemberSearchModal')),
 };
 
 const RenderModal: FC = () => {
