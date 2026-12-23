@@ -1,7 +1,7 @@
 import React, { FC, useState } from 'react';
 import styled from '@emotion/styled';
 import { useSharedspace } from 'Hooks/queries/useSharedspace';
-import { updateSharedspaceSettings } from 'Api/sharedspacesApi';
+import { transferSharedspaceOwner, updateSharedspaceSettings } from 'Api/sharedspacesApi';
 import { useQueryClient } from '@tanstack/react-query';
 import { useParams } from 'react-router-dom';
 import { GET_SHAREDSPACE_KEY } from 'Constants/queryKeys';
@@ -11,7 +11,9 @@ import { CircularProgress } from '@mui/material';
 import EditIcon from '@mui/icons-material/Edit';
 import useInput from 'Src/hooks/utils/useInput';
 import { useAppDispatch } from 'Src/hooks/reduxHooks';
-import { closeModal } from 'Src/features/modalSlice';
+import { closeModal, openModal } from 'Src/features/modalSlice';
+import TransferIcon from '@mui/icons-material/WifiProtectedSetup';
+import { ModalName, TSearchUser } from 'Src/typings/types';
 
 interface SharedspaceManagerMainProps {};
 
@@ -25,6 +27,8 @@ const SharedspaceManagerMain: FC<SharedspaceManagerMainProps> = ({}) => {
   const { data: spaceData } = useSharedspace();
   const [ localName, onChangelocalName ] = useInput(spaceData.name);
   const [ localPrivate, setlocalPrivate ] = useState(spaceData.private);
+
+  const [ targetOwner, setTargetOwner ] = useState<Pick<TSearchUser, 'id' | 'email' | 'nickname'> | null>(null);
 
   const onSubmit = async (
     e: React.FormEvent<HTMLFormElement>,
@@ -45,6 +49,24 @@ const SharedspaceManagerMain: FC<SharedspaceManagerMainProps> = ({}) => {
 
     try {
       await updateSharedspaceSettings(spaceData.id, changes);
+      await qc.refetchQueries({ queryKey: [GET_SHAREDSPACE_KEY, SharedspaceId] });
+      dispatch(closeModal());
+    } catch (err) {
+      setError(waitingMessage);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const transferSharedspaceOwnerSubmit = async (
+    SharedspaceId: string | undefined,
+    targetOwnerId: string
+  ) => {
+    if (!SharedspaceId || !targetOwnerId || isLoading) return;
+    setIsLoading(true);
+
+    try {
+      await transferSharedspaceOwner(SharedspaceId, targetOwnerId);
       await qc.refetchQueries({ queryKey: [GET_SHAREDSPACE_KEY, SharedspaceId] });
       dispatch(closeModal());
     } catch (err) {
@@ -85,6 +107,32 @@ const SharedspaceManagerMain: FC<SharedspaceManagerMainProps> = ({}) => {
           <Span>가 접근하도록 합니다.</Span>
         </InputDiv>
       </PrivateSection>
+      <TransferOwnerSection>
+        <Label>
+          <TransferIcon fontSize='large' sx={{ marginRight: '15px' }}/>
+          <Title>스페이스 소유자 이전</Title>
+        </Label>
+        <InputDiv>
+          <MemberSelectButton
+            type='button'
+            onClick={() => dispatch(openModal({
+              name: ModalName.SHAREDSPACE_MEMBER_SEARCH,
+              props: { setTargetOwner: (target) => setTargetOwner(target) }
+            }))}>
+            {targetOwner ? targetOwner.nickname : '대상 선택'}
+          </MemberSelectButton>
+          <Span>에게 소유자를 이전합니다.</Span>
+          {
+            targetOwner &&
+              <SubmitButton
+                onClick={() => transferSharedspaceOwnerSubmit(SharedspaceId, targetOwner.id)}
+                type='button'
+                disabled={isLoading}>
+                {isLoading ? <CircularProgress size={15} /> : '확정'}
+              </SubmitButton>
+          }
+        </InputDiv>
+      </TransferOwnerSection>
       <Footer>
         <SubmitButton type='submit' disabled={isLoading}>
           {isLoading ? <CircularProgress size={15} /> : '저장'}
@@ -209,4 +257,29 @@ const SubmitButton = styled.button`
 const Notifier = styled.span`
   color: var(--orange);
   font-size: 20px;
+`;
+
+const TransferOwnerSection = styled.section`
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 20px 0;
+`;
+
+const MemberSelectButton = styled.button`
+  width: 200px;
+  padding: 5px 10px;
+  border: none;
+  font-size: 20px;
+  color: var(--white);
+  border-bottom: 1px solid var(--white);
+  background-color: var(--black);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--white);
+    background-color: var(--black);
+  }
 `;
