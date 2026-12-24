@@ -14,12 +14,14 @@ import { useParams } from 'react-router-dom';
 
 interface SharedspaceSettingsFormProps {
   formId: string,
+  isLoading: boolean,
   setIsLoading: React.Dispatch<React.SetStateAction<boolean>>,
   setError: React.Dispatch<React.SetStateAction<string>>,
 };
 
 const SharedspaceSettingsForm: FC<SharedspaceSettingsFormProps> = ({
   formId,
+  isLoading,
   setIsLoading,
   setError,
 }) => {
@@ -37,6 +39,8 @@ const SharedspaceSettingsForm: FC<SharedspaceSettingsFormProps> = ({
     e: React.FormEvent<HTMLFormElement>,
     values: { name: string, private: boolean },
   ) => {
+    if (isLoading) return;
+    
     e.preventDefault();
     setIsLoading(true);
 

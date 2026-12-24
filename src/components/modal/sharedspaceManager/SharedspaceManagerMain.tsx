@@ -16,6 +16,7 @@ const SharedspaceManagerMain: FC<SharedspaceManagerMainProps> = ({}) => {
     <MainDiv>
       <SharedspaceSettingsForm
         formId={formId}
+        isLoading={isLoading}
         setIsLoading={setIsLoading}
         setError={setError} />
       <TransferOwnerSection
