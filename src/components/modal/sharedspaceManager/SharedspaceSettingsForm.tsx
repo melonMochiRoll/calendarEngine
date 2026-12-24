@@ -40,7 +40,7 @@ const SharedspaceSettingsForm: FC<SharedspaceSettingsFormProps> = ({
     values: { name: string, private: boolean },
   ) => {
     if (isLoading) return;
-    
+
     e.preventDefault();
     setIsLoading(true);
 
@@ -91,9 +91,12 @@ const SharedspaceSettingsForm: FC<SharedspaceSettingsFormProps> = ({
         </Label>
         <InputDiv>
           <Span>이 스페이스를</Span>
-          <Select id='space-private' onChange={(e) => setlocalPrivate(Boolean(+e.target.value))}>
-            <option value='1' selected={spaceData.private}>권한이 있는 유저</option>
-            <option value='0' selected={!spaceData.private}>모든 유저</option>
+          <Select
+            id='space-private'
+            defaultValue={spaceData.private ? '1' : '0'}
+            onChange={(e) => setlocalPrivate(Boolean(+e.target.value))}>
+            <option value='1'>권한이 있는 유저</option>
+            <option value='0'>모든 유저</option>
           </Select>
           <Span>가 접근하도록 합니다.</Span>
         </InputDiv>
