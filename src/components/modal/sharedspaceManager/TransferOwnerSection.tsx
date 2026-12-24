@@ -4,7 +4,7 @@ import { transferSharedspaceOwner } from 'Src/api/sharedspacesApi';
 import { ModalName, TSearchUser } from 'Src/typings/types';
 import { useQueryClient } from '@tanstack/react-query';
 import { useAppDispatch } from 'Src/hooks/reduxHooks';
-import { closeModal, openModal } from 'Src/features/modalSlice';
+import { clearModal, closeModal, openModal } from 'Src/features/modalSlice';
 import { waitingMessage } from 'Src/constants/notices';
 import { GET_SHAREDSPACE_KEY } from 'Src/constants/queryKeys';
 import TransferIcon from '@mui/icons-material/WifiProtectedSetup';
@@ -38,7 +38,7 @@ const TransferOwnerSection: FC<TransferOwnerSection> = ({
     try {
       await transferSharedspaceOwner(SharedspaceId, targetOwnerId);
       await qc.refetchQueries({ queryKey: [GET_SHAREDSPACE_KEY, SharedspaceId] });
-      dispatch(closeModal());
+      dispatch(clearModal());
     } catch (err) {
       setError(waitingMessage);
     } finally {
@@ -65,7 +65,18 @@ const TransferOwnerSection: FC<TransferOwnerSection> = ({
         {
           targetOwner &&
             <SubmitButton
-              onClick={() => transferSharedspaceOwnerSubmit(SharedspaceId, targetOwner.id)}
+              onClick={() => {
+                dispatch(openModal({
+                  name: ModalName.CONFIRM,
+                  props: {
+                    title: '스페이스 소유자 이전',
+                    message: `${targetOwner.nickname}에게 권한을 이전하시겠습니까?`,
+                    confirmText: '이전',
+                    onConfirm: () => transferSharedspaceOwnerSubmit(SharedspaceId, targetOwner.id),
+                    variant: 'warning',
+                  },
+                }));
+              }}
               type='button'
               disabled={isLoading}>
               {isLoading ? <CircularProgress size={15} /> : '확정'}
