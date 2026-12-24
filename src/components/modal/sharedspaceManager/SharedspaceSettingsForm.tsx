@@ -1,0 +1,186 @@
+import React, { FC, useState } from 'react';
+import styled from '@emotion/styled';
+import ShieldIcon from '@mui/icons-material/VerifiedUser';
+import EditIcon from '@mui/icons-material/Edit';
+import useInput from 'Src/hooks/utils/useInput';
+import { useSharedspace } from 'Src/hooks/queries/useSharedspace';
+import { updateSharedspaceSettings } from 'Src/api/sharedspacesApi';
+import { useQueryClient } from '@tanstack/react-query';
+import { useAppDispatch } from 'Src/hooks/reduxHooks';
+import { closeModal } from 'Src/features/modalSlice';
+import { waitingMessage } from 'Src/constants/notices';
+import { GET_SHAREDSPACE_KEY } from 'Src/constants/queryKeys';
+import { useParams } from 'react-router-dom';
+
+interface SharedspaceSettingsFormProps {
+  formId: string,
+  setIsLoading: React.Dispatch<React.SetStateAction<boolean>>,
+  setError: React.Dispatch<React.SetStateAction<string>>,
+};
+
+const SharedspaceSettingsForm: FC<SharedspaceSettingsFormProps> = ({
+  formId,
+  setIsLoading,
+  setError,
+}) => {
+  const { SharedspaceId } = useParams();
+  
+  const qc = useQueryClient();
+  const dispatch = useAppDispatch();
+  
+  const { data: spaceData } = useSharedspace();
+
+  const [ localName, onChangelocalName ] = useInput(spaceData.name);
+  const [ localPrivate, setlocalPrivate ] = useState(spaceData.private);
+
+  const onSubmit = async (
+    e: React.FormEvent<HTMLFormElement>,
+    values: { name: string, private: boolean },
+  ) => {
+    e.preventDefault();
+    setIsLoading(true);
+
+    const name = (values.name ?? '').trim();
+
+    if (name.length < 2 && 30 < name.length) {
+      return setError('스페이스 이름은 2자에서 30자 사이여야 합니다.');
+    }
+
+    const changes: { name?: string, private?: boolean } = {};
+    if (spaceData.name !== values.name) changes.name = name;
+    if (spaceData.private !== values.private) changes.private = values.private;
+
+    try {
+      await updateSharedspaceSettings(spaceData.id, changes);
+      await qc.refetchQueries({ queryKey: [GET_SHAREDSPACE_KEY, SharedspaceId] });
+      dispatch(closeModal());
+    } catch (err) {
+      setError(waitingMessage);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+  
+  return (
+    <Form
+      id={formId}
+      onSubmit={(e) => onSubmit(e, { name: localName, private: localPrivate })} noValidate>
+      <EditorSection>
+        <Label htmlFor='space-name'>
+          <EditIcon fontSize='large' sx={{ marginRight: '15px' }}/>
+          <Title>스페이스 이름 변경</Title>
+          {spaceData.name !== localName && <Notifier>*</Notifier>}
+        </Label>
+        <InputDiv>
+          <Input
+            id='space-name'
+            type='text'
+            value={localName}
+            onChange={onChangelocalName} />
+        </InputDiv>
+      </EditorSection>
+      <PrivateSection>
+        <Label htmlFor='space-private'>
+          <ShieldIcon fontSize='large' sx={{ marginRight: '15px' }}/>
+          <Title>액세스 권한 설정</Title>
+          {spaceData.private !== localPrivate && <Notifier>*</Notifier>}
+        </Label>
+        <InputDiv>
+          <Span>이 스페이스를</Span>
+          <Select id='space-private' onChange={(e) => setlocalPrivate(Boolean(+e.target.value))}>
+            <option value='1' selected={spaceData.private}>권한이 있는 유저</option>
+            <option value='0' selected={!spaceData.private}>모든 유저</option>
+          </Select>
+          <Span>가 접근하도록 합니다.</Span>
+        </InputDiv>
+      </PrivateSection>
+    </Form>
+  );
+};
+
+export default SharedspaceSettingsForm;
+
+const Form = styled.form`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+`;
+
+const ErrorSpan = styled.span`
+  font-size: 18px;
+  color: var(--red);
+`;
+
+const PrivateSection = styled.section`
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 20px 0;
+`;
+
+const Label = styled.label`
+  display: flex;
+  align-items: center;
+  padding: 0 15px;
+`;
+
+const Title = styled.h2`
+  margin: 0;
+  font-size: 24px;
+  font-weight: 500;
+`;
+
+const InputDiv = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 15px;
+`;
+
+const EditorSection = styled.section`
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 20px 0;
+`;
+
+const Input = styled.input`
+  width: 300px;
+  padding: 10px 20px;
+  color: var(--white);
+  font-size: 24px;
+  background-color: var(--black);
+  border: none;
+  border-bottom: 1px solid var(--light-gray);
+  outline: none;
+`;
+
+const Select = styled.select`
+  width: 220px;
+  color: var(--white);
+  font-size: 20px;
+  padding: 10px;
+  border: none;
+  border-bottom: 1px solid var(--white);
+  background-color: transparent;
+  outline: none;
+
+  option {
+    color: var(--white);
+    background-color: var(--black);
+  }
+`;
+
+const Notifier = styled.span`
+  color: var(--orange);
+  font-size: 20px;
+`;
+
+const Span = styled.span`
+  font-size: 22px;
+`;
