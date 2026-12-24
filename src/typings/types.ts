@@ -5,6 +5,7 @@ import { TodoUpdateProps } from "Components/modal/todo/TodoUpdate";
 import { ChatRoomCreaterModalProps } from "Src/components/modal/chatroom/chatroomCreater/ChatRoomCreaterModal";
 import { ChatRoomDeleterModalProps } from "Src/components/modal/chatroom/chatroomDeleter/ChatRoomDeleterModal";
 import { ChatRoomUpdaterModalProps } from "Src/components/modal/chatroom/chatroomUpdater/ChatRoomUpdaterModal";
+import { ConfirmModalProps } from "Src/components/modal/common/ConfirmModal";
 import { ProfileImageUpdaterModalProps } from "Src/components/modal/profileImageUpdater/ProfileImageUpdaterModal";
 import { SharedspaceMemberSearchModalProps } from "Src/components/modal/sharedspaceMemberSearch/SharedspaceMemberSearchModal";
 import { ChatToServer, ERROR_TYPE, SocketStatus } from "Src/constants/constants";
@@ -39,6 +40,7 @@ export const ModalName = {
   CHATROOM_UPDATER: 'CHATROOM_UPDATER',
   CHATROOM_DELETER: 'CHATROOM_DELETER',
   SHAREDSPACE_MEMBER_SEARCH: 'SHAREDSPACE_MEMBER_SEARCH',
+  CONFIRM: 'CONFIRM',
 } as const;
 
 export type TModalName = typeof ModalName[keyof typeof ModalName];
@@ -61,6 +63,7 @@ export type ModalPayload =
   | { name: typeof ModalName.CHATROOM_UPDATER, props: ChatRoomUpdaterModalProps }
   | { name: typeof ModalName.CHATROOM_DELETER, props: ChatRoomDeleterModalProps }
   | { name: typeof ModalName.SHAREDSPACE_MEMBER_SEARCH, props: SharedspaceMemberSearchModalProps }
+  | { name: typeof ModalName.CONFIRM, props: ConfirmModalProps }
 ;
 
 export const RoleDictionary = {
